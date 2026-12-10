@@ -102,7 +102,9 @@ If you edit `shared/submission.ts`, also run `npm run dev:shared` so it rebuilds
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `GET` | `/api/health` | Health check |
-| `POST` | `/api/submit` | Create a signup. `201` on success, `400` on invalid input or missing consent, `409` if the email already signed up, `429` if rate limited |
+| `POST` | `/api/submit` | Create a signup. `201 {"ok":true}` on success, `400` on invalid input or missing consent, `429` if rate limited |
+
+A second signup with an email that is already on the list also gets `201 {"ok":true}` and leaves the original answers untouched. The API deliberately gives the same answer either way, so it can't be used to find out whether someone has signed up.
 
 Campus Wi-Fi often puts many students behind one public IP, so raise `SUBMIT_RATE_LIMIT` if you expect a sign-up rush at an event.
 

@@ -32,11 +32,14 @@ submissionsRouter.post("/submit", submitLimiter, async (req, res) => {
   try {
     // create (not upsert): without email verification, upserting by email would
     // let anyone overwrite someone else's signup just by knowing their address.
-    const saved = await prisma.submission.create({ data });
-    return res.status(201).json({ ok: true, id: saved.id });
+    await prisma.submission.create({ data });
+    return res.status(201).json({ ok: true });
   } catch (e) {
+    // Already signed up: keep the original row untouched and answer exactly as
+    // for a new signup, so the API can't be used to check whether a given
+    // student is on the list.
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
-      return res.status(409).json({ error: "This email is already signed up." });
+      return res.status(201).json({ ok: true });
     }
     console.error(e);
     return res.status(500).json({ error: "Failed to save submission" });
