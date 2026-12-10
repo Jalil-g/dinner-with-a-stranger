@@ -1,0 +1,6 @@
+/* Fonts the Dinner theme names, all self-hosted (no request leaves the site):
+   Figtree for body text (shipped by the neutral theme) and Fraunces, soft
+   axis, for headings. */
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "@fontsource-variable/fraunces/soft.css";
+@import "@fontsource-variable/fraunces/soft-italic.css";

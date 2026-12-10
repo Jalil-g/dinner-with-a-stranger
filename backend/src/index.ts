@@ -1,6 +1,8 @@
-import { PORT } from "./config.js";
+import { configWarnings, PORT } from "./config.js";
 import { createApp } from "./app.js";
 import { prisma } from "./db.js";
+
+for (const warning of configWarnings()) console.warn(`Warning: ${warning}`);
 
 const server = createApp().listen(PORT, () => {
   console.log(`API on http://localhost:${PORT}`);

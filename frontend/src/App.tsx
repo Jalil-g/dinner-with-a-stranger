@@ -1,35 +1,69 @@
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
-import { SignupModal } from "./components/SignupModal";
-import { ThankYouModal } from "./components/ThankYouModal";
+import { EMPTY_DRAFT, type SignupDraft } from "./signupForm";
+
+// The dialogs carry most of the form code; load them only when needed so the
+// landing page stays light. Hovering or focusing the button starts the
+// download early, so the dialog usually opens instantly.
+const loadSignupDialog = () => import("./components/SignupDialog");
+const SignupDialog = lazy(loadSignupDialog);
+const ThankYouDialog = lazy(() => import("./components/ThankYouDialog"));
 
 export default function App() {
-  const [open, setOpen] = useState(false);
-  const [thanks, setThanks] = useState(false);
+  const [isSignupOpen, setSignupOpen] = useState(false);
+  const [isThanksOpen, setThanksOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const [draft, setDraft] = useState<SignupDraft>(EMPTY_DRAFT);
+  const ctaRef = useRef<HTMLButtonElement>(null);
+
+  function openSignup() {
+    setHasOpened(true);
+    setSignupOpen(true);
+  }
+
+  function returnFocusToCta() {
+    // Native <dialog> restores focus to whatever opened it, which after the
+    // thank-you is a button inside the closed signup dialog. Send it back to
+    // the page's own button unless another dialog has taken it.
+    requestAnimationFrame(() => {
+      if (!document.activeElement?.closest("dialog[open]")) ctaRef.current?.focus();
+    });
+  }
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-amber-50 via-white to-rose-50 flex flex-col justify-between">
-      <main className="flex-1 mx-auto max-w-5xl px-4 py-20">
-        <Hero onStart={() => setOpen(true)} />
+    <div className="page-wash flex min-h-dvh flex-col">
+      <main className="flex-1">
+        <Hero ctaRef={ctaRef} onStart={openSignup} onPreload={loadSignupDialog} />
       </main>
+      <Footer />
 
-      <AnimatePresence>
-        {open && (
-          <SignupModal
-            key="signup"
-            onClose={() => setOpen(false)}
+      <Suspense fallback={null}>
+        {hasOpened && (
+          <SignupDialog
+            isOpen={isSignupOpen}
+            draft={draft}
+            onDraftChange={setDraft}
+            onClose={() => {
+              setSignupOpen(false);
+              returnFocusToCta();
+            }}
             onSuccess={() => {
-              setOpen(false);
-              setThanks(true);
+              setSignupOpen(false);
+              setDraft(EMPTY_DRAFT);
+              setThanksOpen(true);
             }}
           />
         )}
-        {thanks && <ThankYouModal key="thanks" onClose={() => setThanks(false)} />}
-      </AnimatePresence>
-
-      <Footer />
+        {isThanksOpen && (
+          <ThankYouDialog
+            onClose={() => {
+              setThanksOpen(false);
+              returnFocusToCta();
+            }}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T21:36:29+00:00",
+  "title": "Design System: Dinner With a Stranger",
+  "extensions": {
+    "colorMeta": {
+      "rose": {
+        "role": "primary",
+        "displayName": "Candle Rose",
+        "canonical": "#e11d48",
+        "tonalRamp": [
+          "#47121b",
+          "#7a162a",
+          "#ae1939",
+          "#e11d48",
+          "#ea617f",
+          "#f299ad",
+          "#f8c6d1",
+          "#fce8ed"
+        ]
+      },
+      "rose-ink": {
+        "role": "primary",
+        "displayName": "Rose Ink",
+        "canonical": "#be123c",
+        "tonalRamp": [
+          "#3e0f18",
+          "#691024",
+          "#941130",
+          "#be123c",
+          "#d25976",
+          "#e294a7",
+          "#efc4ce",
+          "#f8e7ec"
+        ]
+      },
+      "rose-blush": {
+        "role": "primary",
+        "displayName": "Blush",
+        "canonical": "#ffe4e6",
+        "tonalRamp": [
+          "#4f4442",
+          "#8a7979",
+          "#c4aeb0",
+          "#ffe4e6",
+          "#ffecee",
+          "#fff3f4",
+          "#fff8f9",
+          "#fffcfc"
+        ]
+      },
+      "rose-line": {
+        "role": "primary",
+        "displayName": "Rose Line",
+        "canonical": "#fda4af",
+        "tonalRamp": [
+          "#4e3435",
+          "#88595e",
+          "#c37e86",
+          "#fda4af",
+          "#febfc7",
+          "#fed6db",
+          "#fee8eb",
+          "#fff6f7"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fff8ef",
+        "tonalRamp": [
+          "#4f4845",
+          "#8a837e",
+          "#c4beb6",
+          "#fff8ef",
+          "#fffaf4",
+          "#fffcf8",
+          "#fffdfb",
+          "#fffefd"
+        ]
+      },
+      "cream-muted": {
+        "role": "neutral",
+        "displayName": "Cream Muted",
+        "canonical": "#fbf3ea",
+        "tonalRamp": [
+          "#4e4744",
+          "#88807b",
+          "#c1bab2",
+          "#fbf3ea",
+          "#fcf7f0",
+          "#fdfaf6",
+          "#fefcfa",
+          "#fffefd"
+        ]
+      },
+      "apricot-glow": {
+        "role": "neutral",
+        "displayName": "Apricot Glow",
+        "canonical": "#fff0dc",
+        "tonalRamp": [
+          "#4f4640",
+          "#8a7f74",
+          "#c4b8a8",
+          "#fff0dc",
+          "#fff4e6",
+          "#fff8ef",
+          "#fffbf6",
+          "#fffefc"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4f4a49",
+          "#8a8686",
+          "#c4c3c2",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "#2b211c",
+        "tonalRamp": [
+          "#1a1310",
+          "#201814",
+          "#251c18",
+          "#2b211c",
+          "#6b6460",
+          "#a09b99",
+          "#cac8c6",
+          "#eae9e8"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#5e524b",
+        "tonalRamp": [
+          "#261f1c",
+          "#39302c",
+          "#4c413b",
+          "#5e524b",
+          "#8e8681",
+          "#b7b1ae",
+          "#d7d4d2",
+          "#efeeed"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#ebe1d8",
+        "tonalRamp": [
+          "#4a433f",
+          "#807872",
+          "#b5aca5",
+          "#ebe1d8",
+          "#f1eae4",
+          "#f6f2ed",
+          "#faf8f5",
+          "#fdfcfb"
+        ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#8c7b70",
+        "tonalRamp": [
+          "#322925",
+          "#50443e",
+          "#6e6057",
+          "#8c7b70",
+          "#aea39b",
+          "#cbc4bf",
+          "#e2dedb",
+          "#f4f2f1"
+        ]
+      },
+      "chip-edge": {
+        "role": "neutral",
+        "displayName": "Chip Edge",
+        "canonical": "#dccbbd",
+        "tonalRamp": [
+          "#463d38",
+          "#786c64",
+          "#aa9c91",
+          "#dccbbd",
+          "#e6dbd1",
+          "#efe8e1",
+          "#f6f2ee",
+          "#fcfaf8"
+        ]
+      },
+      "brick": {
+        "role": "error",
+        "displayName": "Brick",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#3c130f",
+          "#641812",
+          "#8c1e15",
+          "#b42318",
+          "#ca655d",
+          "#dd9c97",
+          "#ecc8c5",
+          "#f8e9e8"
+        ]
+      },
+      "brick-mist": {
+        "role": "error",
+        "displayName": "Brick Mist",
+        "canonical": "#fdeeec",
+        "tonalRamp": [
+          "#4e4644",
+          "#887e7c",
+          "#c3b6b4",
+          "#fdeeec",
+          "#fef3f2",
+          "#fef7f6",
+          "#fefbfa",
+          "#fffdfd"
+        ]
+      },
+      "linen": {
+        "role": "illustration",
+        "displayName": "Linen",
+        "canonical": "#f9e6d6",
+        "tonalRamp": [
+          "#4d443e",
+          "#867a71",
+          "#c0b0a4",
+          "#f9e6d6",
+          "#fbeee2",
+          "#fcf4ed",
+          "#fef9f5",
+          "#fefcfb"
+        ]
+      },
+      "wood": {
+        "role": "illustration",
+        "displayName": "Wood",
+        "canonical": "#e2c2a8",
+        "tonalRamp": [
+          "#483b33",
+          "#7b685a",
+          "#ae9581",
+          "#e2c2a8",
+          "#ebd4c2",
+          "#f2e4d8",
+          "#f8f0e9",
+          "#fcf9f6"
+        ]
+      },
+      "cushion": {
+        "role": "illustration",
+        "displayName": "Cushion",
+        "canonical": "#ffe4d6",
+        "tonalRamp": [
+          "#4f443e",
+          "#8a7971",
+          "#c4aea4",
+          "#ffe4d6",
+          "#ffece2",
+          "#fff3ed",
+          "#fff8f5",
+          "#fffcfb"
+        ]
+      },
+      "chair-back": {
+        "role": "illustration",
+        "displayName": "Chair Back",
+        "canonical": "#f7caa7",
+        "tonalRamp": [
+          "#4d3d33",
+          "#866c5a",
+          "#be9b80",
+          "#f7caa7",
+          "#f9dac1",
+          "#fbe7d7",
+          "#fdf2e9",
+          "#fefaf6"
+        ]
+      },
+      "candle": {
+        "role": "illustration",
+        "displayName": "Candle",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "#4e3a12",
+          "#886618",
+          "#c1931e",
+          "#fbbf24",
+          "#fcd266",
+          "#fde29c",
+          "#feefc8",
+          "#fff9e9"
+        ]
+      },
+      "amber": {
+        "role": "illustration",
+        "displayName": "Amber",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "#4c320c",
+          "#84560c",
+          "#bd7a0b",
+          "#f59e0b",
+          "#f8bb54",
+          "#fad391",
+          "#fce7c2",
+          "#fef5e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and dialog titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Form sections and How-it-works steps."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels."
+      },
+      "supporting": {
+        "displayName": "Supporting",
+        "purpose": "Hints, trust line, footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "high",
+        "value": "0 24px 48px -12px rgb(92 64 51 / 0.25), 0 2px 6px rgb(92 64 51 / 0.08)",
+        "purpose": "Dialogs only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "table-float",
+        "value": "7s ease-in-out infinite",
+        "purpose": "Hero table drift; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "confetti-rise",
+        "value": "1600ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "One-time thank-you confetti; hidden under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one rose action per screen: Save me a seat, Sign me up, Done.",
+      "html": "<button class=\"ds-btn-primary\">Save me a seat</button>",
+      "css": ".ds-btn-primary { font-family: Figtree, -apple-system, \"Segoe UI\", Roboto, sans-serif; background: #e11d48; color: #fff; border: none; border-radius: 0.75rem; min-height: 52px; padding: 0 1.75rem; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background 150ms; } .ds-btn-primary:hover { background: #be123c; } .ds-btn-primary:focus-visible { outline: 2px solid #be123c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary dismiss in the dialog footer (Not now).",
+      "html": "<button class=\"ds-btn-ghost\">Not now</button>",
+      "css": ".ds-btn-ghost { font-family: Figtree, -apple-system, \"Segoe UI\", Roboto, sans-serif; background: transparent; color: #2b211c; border: none; border-radius: 0.75rem; min-height: 44px; padding: 0 1rem; font-size: 1rem; font-weight: 500; cursor: pointer; } .ds-btn-ghost:hover { background: #fbf3ea; } .ds-btn-ghost:focus-visible { outline: 2px solid #be123c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill toggles for match preference and music; blush when pressed.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Women</button><button class=\"ds-chip\" aria-pressed=\"false\">Men</button><button class=\"ds-chip\" aria-pressed=\"false\">Anyone</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-chip { font-family: Figtree, -apple-system, \"Segoe UI\", Roboto, sans-serif; background: #fff; color: #2b211c; border: 1px solid #dccbbd; border-radius: 9999px; min-height: 44px; padding: 0 1rem; font-size: 1rem; cursor: pointer; } .ds-chip:hover { border-color: #8c7b70; } .ds-chip[aria-pressed=\"true\"] { background: #ffe4e6; color: #be123c; border-color: #fda4af; font-weight: 600; } .ds-chip:focus-visible { outline: 2px solid #be123c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled input with Required marker; brick when invalid.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">School email <span class=\"ds-req\">· Required</span></span><input class=\"ds-input\" type=\"email\"></label>",
+      "css": ".ds-field { font-family: Figtree, -apple-system, \"Segoe UI\", Roboto, sans-serif; display: grid; gap: 0.5rem; color: #2b211c; } .ds-label { font-weight: 500; } .ds-req { color: #5e524b; font-weight: 400; font-size: 0.875rem; } .ds-input { font-family: Figtree, -apple-system, \"Segoe UI\", Roboto, sans-serif; min-height: 44px; border: 1px solid #8c7b70; border-radius: 0.75rem; padding: 0 0.875rem; font-size: 1rem; background: #fff; color: #2b211c; } .ds-input:focus { outline: none; border-color: #e11d48; box-shadow: 0 0 0 3px #ffe4e6; } .ds-input[aria-invalid=\"true\"] { border-color: #b42318; }"
+    },
+    {
+      "name": "Error Summary",
+      "kind": "custom",
+      "refersTo": "error-message",
+      "description": "Banner at the top of the form listing what needs attention.",
+      "html": "<div class=\"ds-error\" role=\"alert\"><strong>2 answers need a look</strong><span>Check school email and interests.</span></div>",
+      "css": ".ds-error { font-family: Figtree, -apple-system, \"Segoe UI\", Roboto, sans-serif; display: grid; gap: 0.25rem; background: #fdeeec; color: #b42318; border-radius: 0.75rem; padding: 0.875rem 1rem; font-size: 0.875rem; } .ds-error strong { font-size: 1rem; font-weight: 600; }"
+    },
+    {
+      "name": "Hero Headline",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Fraunces display with one italic rose word.",
+      "html": "<h1 class=\"ds-display\">Meet someone new over <em>dinner</em>.</h1>",
+      "css": ".ds-display { font-family: \"Fraunces Variable\", Georgia, serif; font-variation-settings: \"SOFT\" 100, \"WONK\" 0; font-size: clamp(2.5rem, 1.55rem + 3.8vw, 4.25rem); font-weight: 560; line-height: 1.04; letter-spacing: -0.01em; color: #2b211c; margin: 0; } .ds-display em { font-style: italic; color: #be123c; }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "Form dialog: white, 20px corners, warm high shadow, sticky footer.",
+      "html": "<div class=\"ds-dialog\"><h2>Save me a seat</h2><p>Only the organizers see your answers.</p></div>",
+      "css": ".ds-dialog { background: #fff; border-radius: 1.25rem; box-shadow: 0 24px 48px -12px rgb(92 64 51 / 0.25), 0 2px 6px rgb(92 64 51 / 0.08); padding: 1.5rem 2rem; max-width: 640px; color: #2b211c; } .ds-dialog h2 { font-family: \"Fraunces Variable\", Georgia, serif; font-size: 1.5rem; margin: 0 0 0.25rem; } .ds-dialog p { font-family: Figtree, sans-serif; color: #5e524b; font-size: 0.875rem; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Table Set by Candlelight",
+    "overview": "The page should feel like being invited to a small, well-laid table: warm cream light, one candle-rose accent, soft round shapes and a friendly serif voice. It is a single landing page and one sign-up form, so density is low and every screen has one obvious next step.\n\nBrand expression lives in a few places: the Fraunces headline with its italic rose *dinner*, the top-down table illustration, the apricot-to-blush page wash and the thank-you confetti. Everything interactive is a stock Astryx component, tinted by tokens and left alone otherwise. The form is calm and plain on purpose. People are sharing personal details, and the interface should read as careful, not playful.",
+    "keyCharacteristics": [
+      "Cream page (`cream`) with white surfaces; one accent, candle rose.",
+      "Fraunces (soft optical axis) for headings, Figtree for everything else.",
+      "Soft corners: 12px controls, 20px containers, pill chips.",
+      "Every control is at least 44px tall on touch screens and narrow viewports.",
+      "Light mode only."
+    ],
+    "rules": [
+      {
+        "name": "The One Candle Rule",
+        "body": "Rose is the only accent. Use it for the single primary action on a screen, the chosen state and the headline's one emphasised word. Nothing else is rose.",
+        "section": "colors"
+      },
+      {
+        "name": "The Errors Are Not Brand Rule",
+        "body": "Validation uses brick, never rose, so a red field cannot be mistaken for a selected one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks, the Sans Works Rule",
+        "body": "Fraunces is for headings only. Labels, inputs, buttons and body copy are Figtree.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** take colours, radii and type from the theme tokens (`var(--color-*)`, Astryx props). Change the look in `dinnerTheme.ts`, not in components.",
+      "**Do** keep every interactive target at least 44px tall on touch screens and narrow viewports.",
+      "**Do** keep a single rose primary action per screen.",
+      "**Do** gate any looping or decorative motion behind `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "**Don't** use rose for errors or brick for anything except errors.",
+      "**Don't** fill text with a gradient. The emphasised word is italic rose-ink.",
+      "**Don't** use Fraunces for labels, inputs or buttons.",
+      "**Don't** add a dark mode without designing it. The theme declares light only."
+    ]
+  }
+}

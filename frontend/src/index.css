@@ -1,1 +1,86 @@
+/* Layer order must be declared before the Tailwind import, or Astryx's reset
+   outranks every utility class (see `npx astryx docs styling-libraries/tailwind`). */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+/* The theme (src/themes/dinner/dinner.css) and its fonts (dinner.fonts.css)
+   are imported by the generated src/astryx-themes.ts. */
+
+@layer base {
+  html {
+    /* Fallback until the theme paints; matches the cream body token. */
+    background: #fff8ef;
+  }
+
+  body {
+    background: var(--color-background-body);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent-muted);
+    color: var(--color-text-accent);
+  }
+
+  /* Keep the page still behind an open dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-accent);
+  }
+}
+
+/* The page wash: candlelight (amber) from the top, blush from the lower
+   corner, over the theme's cream body. Brand art, so it stays custom. */
+.page-wash {
+  background:
+    radial-gradient(120% 70% at 50% 0%, #fff0dc 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, #ffe4e6 0%, transparent 55%),
+    var(--color-background-body);
+}
+
+/* The one emphasised word in the headline: weight and the italic of the
+   display face, in brand rose (no gradient fill). */
+.hero-accent {
+  font-style: italic;
+  color: var(--color-text-accent);
+}
+
+/* Decorative motion. Everything here is opt-in under no-preference, so a
+   visitor who asked for reduced motion gets the static version. */
+@media (prefers-reduced-motion: no-preference) {
+  .table-float {
+    animation: table-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes table-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes confetti-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), -260px, 0) rotate(var(--spin, 180deg));
+    opacity: 0;
+  }
+}
