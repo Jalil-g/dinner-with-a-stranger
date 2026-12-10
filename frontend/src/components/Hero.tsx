@@ -1,46 +1,87 @@
-import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import { Clock, Mail, User } from "lucide-react";
+import type { Ref } from "react";
+import { Mail, PenLine, UsersRound } from "lucide-react";
+import { Button } from "@astryxdesign/core/Button";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { TableIllustration } from "./TableIllustration";
 
-export function Hero({ onStart }: { onStart: () => void }) {
+const STEPS = [
+  {
+    icon: PenLine,
+    title: "Tell us about you",
+    text: "A short form: what you're into, what you eat, and who you'd like to meet.",
+  },
+  {
+    icon: UsersRound,
+    title: "The organizers pair you up",
+    text: "They read every signup and seat people by hand, respecting everyone's preferences.",
+  },
+  {
+    icon: Mail,
+    title: "Meet for dinner",
+    text: "Your group gets an email introducing you, so you can pick a time and place together.",
+  },
+] as const;
+
+export function Hero({
+  ctaRef,
+  onStart,
+  onPreload,
+}: {
+  ctaRef: Ref<HTMLButtonElement>;
+  onStart: () => void;
+  onPreload: () => void;
+}) {
   return (
-    <section className="text-center space-y-8">
-      <motion.h1
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-4xl sm:text-5xl font-extrabold tracking-tight"
+    <>
+      <section
+        aria-labelledby="hero-title"
+        className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-6 px-4 pt-10 pb-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-24 lg:pb-20"
       >
-        Meet someone new over{" "}
-        <span className="bg-gradient-to-r from-rose-500 to-amber-500 bg-clip-text text-transparent">dinner</span>
-      </motion.h1>
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="text-lg text-neutral-600 max-w-2xl mx-auto"
-      >
-        A simple way for students to connect. Tell us a bit about yourself, and the organisers will pair you with a dinner buddy.
-      </motion.p>
+        <div className="hero-copy flex flex-col items-start gap-5 sm:gap-6">
+          <Heading level={1} type="display-1" id="hero-title" textWrap="balance">
+            Meet someone new over <em className="hero-accent">dinner</em>.
+          </Heading>
+          <Text type="large" as="p" color="secondary" weight="normal" textWrap="pretty" className="max-w-[34rem]">
+            Sign up, tell us a little about yourself, and the organizers will seat you with fellow students
+            you haven't met yet: just the two of you, or a table of four.
+          </Text>
+          <div className="flex flex-col items-start gap-3 pt-1" onPointerEnter={onPreload} onFocus={onPreload}>
+            <Button ref={ctaRef} variant="primary" size="lg" label="Save me a seat" onClick={onStart} />
+            <Text type="supporting" color="secondary">
+              Only the organizers see your answers.
+            </Text>
+          </div>
+        </div>
 
-      <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-10">
-        <Step icon={<User className="h-4 w-4" />} title="Fill the form" text="Share interests, preferences, and dietary needs." />
-        <Step icon={<Clock className="h-4 w-4" />} title="We pair you up" text="The organisers read every signup and pair people by hand." />
-        <Step icon={<Mail className="h-4 w-4" />} title="Say hello" text="We email your group so you can pick a time and place." />
-      </div>
+        <TableIllustration />
+      </section>
 
-      <TableIllustration onStart={onStart} />
-    </section>
-  );
-}
-
-function Step({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
-  return (
-    <div className="rounded-2xl border bg-white p-4 flex flex-col items-center text-center gap-2">
-      <div className="rounded-full p-2 bg-rose-50 border text-rose-600">{icon}</div>
-      <div className="font-semibold">{title}</div>
-      <p className="text-sm text-neutral-600">{text}</p>
-    </div>
+      <section aria-labelledby="how-title" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-24">
+        <div className="border-t border-[var(--color-border)] pt-8 sm:pt-10">
+          <Heading level={2} id="how-title">
+            How it works
+          </Heading>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">
+            {STEPS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4 sm:flex-col sm:gap-3">
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--color-accent-muted)] text-[var(--color-text-accent)]"
+                >
+                  <Icon size={18} strokeWidth={2} />
+                </span>
+                <span className="flex flex-col gap-1">
+                  <Heading level={3}>{title}</Heading>
+                  <Text as="p" color="secondary" textWrap="pretty">
+                    {text}
+                  </Text>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </>
   );
 }
