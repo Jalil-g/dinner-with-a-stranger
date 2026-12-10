@@ -2,176 +2,238 @@
 name: Dinner With a Stranger
 description: A warm, one-page sign-up for students who want to meet someone new over dinner.
 colors:
-  rose: "oklch(64.5% 0.246 16.439)"
-  rose-deep: "oklch(58.6% 0.253 17.585)"
-  rose-ink: "oklch(51.4% 0.222 16.935)"
-  rose-blush: "oklch(94.1% 0.03 12.58)"
-  rose-mist: "oklch(96.9% 0.015 12.422)"
-  rose-line: "oklch(81% 0.117 11.638)"
-  amber: "oklch(76.9% 0.188 70.08)"
-  cream: "oklch(98.7% 0.022 95.277)"
+  rose: "#e11d48"
+  rose-ink: "#be123c"
+  rose-blush: "#ffe4e6"
+  rose-line: "#fda4af"
+  cream: "#fff8ef"
+  cream-muted: "#fbf3ea"
+  apricot-glow: "#fff0dc"
+  surface: "#ffffff"
+  ink: "#2b211c"
+  ink-soft: "#5e524b"
+  hairline: "#ebe1d8"
+  control-edge: "#8c7b70"
+  chip-edge: "#dccbbd"
+  brick: "#b42318"
+  brick-mist: "#fdeeec"
   linen: "#f9e6d6"
   wood: "#e2c2a8"
   cushion: "#ffe4d6"
   chair-back: "#f7caa7"
-  walnut-ink: "#5c4033"
-  ink: "#000000"
-  slate: "oklch(43.9% 0 0)"
-  pebble: "oklch(55.6% 0 0)"
-  hairline: "oklch(92.2% 0 0)"
-  surface: "#ffffff"
+  candle: "#fbbf24"
+  amber: "#f59e0b"
 typography:
   display:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "-0.025em"
+    fontFamily: "Fraunces Variable, Georgia, Times New Roman, serif"
+    fontSize: "clamp(2.5rem, 1.55rem + 3.8vw, 4.25rem)"
+    fontWeight: 560
+    lineHeight: 1.04
+    letterSpacing: "-0.01em"
+    fontVariation: "\"SOFT\" 100, \"WONK\" 0"
   headline:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Fraunces Variable, Georgia, Times New Roman, serif"
     fontSize: "1.5rem"
+    fontWeight: 600
+    letterSpacing: "-0.01em"
+    fontVariation: "\"SOFT\" 100, \"WONK\" 0"
+  title:
+    fontFamily: "Fraunces Variable, Georgia, Times New Roman, serif"
+    fontSize: "1.1875rem"
     fontWeight: 700
+    letterSpacing: "-0.01em"
   body:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Figtree, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "1rem"
     fontWeight: 500
+    lineHeight: 1.5
+  supporting:
+    fontFamily: "Figtree, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.4286
 rounded:
-  inner: "6px"
-  element: "12px"
-  container: "16px"
+  inner: "0.5rem"
+  element: "0.75rem"
+  container: "1.25rem"
   pill: "9999px"
 spacing:
   sm: "8px"
   md: "16px"
   lg: "24px"
+  xl: "32px"
 components:
   button-primary:
     backgroundColor: "{colors.rose}"
     textColor: "{colors.surface}"
     rounded: "{rounded.element}"
-    padding: "10px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.rose-deep}"
+    height: "44px"
+  button-primary-lg:
+    backgroundColor: "{colors.rose}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.element}"
+    height: "52px"
+    padding: "0 1.75rem"
+  button-ghost:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.element}"
+    height: "44px"
   chip:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.slate}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "6px 12px"
+    height: "44px"
+    padding: "0 1rem"
   chip-selected:
     backgroundColor: "{colors.rose-blush}"
     textColor: "{colors.rose-ink}"
-  card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.container}"
-    padding: "16px"
+    rounded: "{rounded.pill}"
   input:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.inner}"
-    padding: "8px 12px"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.element}"
+    height: "44px"
+  dialog:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.container}"
+    width: "640px"
+  error-message:
+    backgroundColor: "{colors.brick-mist}"
+    textColor: "{colors.brick}"
+    rounded: "{rounded.element}"
 ---
-
-<!-- Captured from the code at commit 788b153, before the move to Astryx. Regenerate after the migration. -->
 
 # Design System: Dinner With a Stranger
 
+The system is implemented as an Astryx theme (`frontend/src/themes/dinner/dinnerTheme.ts`, extending `@astryxdesign/theme-neutral` 0.7.22). That file is the source of truth; this document explains it. After editing the theme, run `npm run theme:build -w frontend`.
+
 ## Overview
 
-**Creative North Star: "The Set Table"** *(named by the documenting pass; not confirmed by the owner)*
+**Creative North Star: "A Table Set by Candlelight"**
 
-A single warm page: a cream-to-blush wash, one big extra-bold headline with the word "dinner" in a rose-to-amber gradient, three small step cards, and a top-down illustration of a round table with four plates and four chairs that floats gently. The form lives in a white rounded dialog; success ends in a small glow and a burst of floating emojis.
+The page should feel like being invited to a small, well-laid table: warm cream light, one candle-rose accent, soft round shapes and a friendly serif voice. It is a single landing page and one sign-up form, so density is low and every screen has one obvious next step.
 
-The system is built entirely from Tailwind v4 utility classes with no theme of its own. The palette is Tailwind's rose, amber and neutral; the type is the system sans stack.
+Brand expression lives in a few places: the Fraunces headline with its italic rose *dinner*, the top-down table illustration, the apricot-to-blush page wash and the thank-you confetti. Everything interactive is a stock Astryx component, tinted by tokens and left alone otherwise. The form is calm and plain on purpose. People are sharing personal details, and the interface should read as careful, not playful.
 
 **Key Characteristics:**
-- Warm rose and amber on cream; the table illustration in linen and peach.
-- Rounded everything: 16px containers, 12px buttons, pill chips.
-- One accent (rose) carries action, selection, focus and error alike.
-- Light only.
+- Cream page (`cream`) with white surfaces; one accent, candle rose.
+- Fraunces (soft optical axis) for headings, Figtree for everything else.
+- Soft corners: 12px controls, 20px containers, pill chips.
+- Every control is at least 44px tall on touch screens and narrow viewports.
+- Light mode only.
 
 ## Colors
 
-Warm and soft: a cream-to-blush ground, one saturated rose for action, an amber partner used only in gradients, and a peach-and-linen family reserved for the illustration.
+Warm neutrals with a single saturated rose; errors use a separate brick red so they never read as branding.
 
 ### Primary
-- **Dinner Rose** (`rose`): primary buttons, focus rings, selected chips, the icon discs on step cards, and error text and borders. Deepens to `rose-deep` on hover; `rose-ink` for text on the blush fill.
-
-### Secondary
-- **Candle Amber** (`amber`): appears only as the end stop of the "dinner" gradient and in the thank-you glow.
-
-### Tertiary
-- **Table linen family** (`linen`, `wood`, `cushion`, `chair-back`, `walnut-ink`): hard-coded in the SVG illustration only.
+- **Candle Rose** (`rose`): fills of the primary buttons ("Save me a seat", "Sign me up", "Done") and checked radios and checkboxes. White text on it is 4.7:1.
+- **Rose Ink** (`rose-ink`): rose used as text: the italic *dinner*, selected chip labels, focus outlines. 6.0:1 on cream, 5.2:1 on blush.
+- **Blush** (`rose-blush`) and **Rose Line** (`rose-line`): fill and edge of a selected chip.
 
 ### Neutral
-- **Cream** (`cream`) to white to `rose-mist`: the vertical page wash.
-- **Slate** (`slate`): body copy. **Pebble** (`pebble`): hints and footer. **Hairline** (`hairline`): chip borders.
-- **Ink** (`ink`): headings, and (by accident) every bare `border` in the app, because Tailwind v4 defaults borders to `currentColor`.
+- **Cream** (`cream`): the page body. **Cream Muted** (`cream-muted`) is the muted surface, such as segmented-control tracks.
+- **Surface** (`surface`): dialogs, inputs and resting chips.
+- **Warm Ink** (`ink`): primary text, 14.9:1 on cream. **Ink Soft** (`ink-soft`): secondary and supporting text, 7.2:1 on cream.
+- **Hairline** (`hairline`): decorative dividers only (section rule, dialog header and footer edges).
+- **Control Edge** (`control-edge`): input and radio borders, 4.05:1 on white so fields meet the 3:1 non-text minimum.
+- **Chip Edge** (`chip-edge`): the resting chip outline. It is decorative; the label identifies the chip.
+
+### Error
+- **Brick** (`brick`) on **Brick Mist** (`brick-mist`): field messages and the error summary banner. Brick on white is 6.6:1.
+
+### Illustration and wash (not tokens)
+`apricot-glow`, `linen`, `wood`, `cushion`, `chair-back`, `candle` and `amber` appear only in the table illustration, the page wash and the confetti. They are literal colours in `TableIllustration.tsx`, `ThankYouDialog.tsx` and `.page-wash` in `index.css`.
 
 ### Named Rules
-**The Accidental Ink Rule.** Today, cards, inputs, the dialog, the footer rule and the Cancel button draw 1px black borders. This is a Tailwind v3 to v4 migration artefact, not a decision; do not carry it forward.
+**The One Candle Rule.** Rose is the only accent. Use it for the single primary action on a screen, the chosen state and the headline's one emphasised word. Nothing else is rose.
+
+**The Errors Are Not Brand Rule.** Validation uses brick, never rose, so a red field cannot be mistaken for a selected one.
 
 ## Typography
 
-**Display Font:** system sans (`ui-sans-serif, system-ui`)
-**Body Font:** the same.
+**Display Font:** Fraunces Variable (with Georgia), self-hosted via `@fontsource-variable/fraunces`, with the SOFT axis at 100 and WONK at 0.
+**Body Font:** Figtree (with the system sans stack), shipped by the neutral theme.
 
-**Character:** Plain and friendly; personality comes from the weight contrast of an extra-bold, tightly tracked headline against light grey body copy.
+**Character:** a soft, slightly old-fashioned serif sets the dinner-party tone. A clear geometric sans keeps the form easy to read.
 
 ### Hierarchy
-- **Display** (800, 2.25rem phone / 3rem desktop, tight tracking): the one page headline.
-- **Headline** (700, 1.5rem): dialog titles.
-- **Title** (600, 1rem): step card titles.
-- **Body** (400, 1.125rem lead / 0.875rem cards): subcopy and card text.
-- **Label** (500, 0.875rem): form labels, with a trailing `*` for required fields. Errors and hints are 0.75rem.
+- **Display** (560, fluid 40–68px, 1.04): the landing headline only, with one italic rose word.
+- **Headline** (Astryx heading 2): the "How it works" title and the dialog titles ("Save me a seat", "You're on the list").
+- **Title** (Astryx heading 3): form section titles and the three "How it works" steps.
+- **Body** (400, 16px, 1.5): paragraphs; hero lead at the `large` size. Keep lines under about 70ch.
+- **Label** (500, 16px): field labels, followed by a "· Required" or "· Optional" marker in supporting text.
+- **Supporting** (400, 14px): hints, the trust line and footer text.
+
+### Named Rules
+**The Serif Speaks, the Sans Works Rule.** Fraunces is for headings only. Labels, inputs, buttons and body copy are Figtree.
 
 ## Layout
 
-Centred single column, max width 64rem, 80px vertical padding. Step cards sit in a three-column grid from 640px up and stack below it. The table illustration is up to 640px wide and scales down with the viewport (about 250px at 390px). The form is a two-column grid from 768px, one column below, inside a dialog capped at 576px wide and 90vh tall that scrolls internally.
+- The landing page uses a `max-w-6xl` container with 16px gutters on phones and 24px from `sm` up.
+- The hero has two columns from `lg` (copy left, illustration right) and stacks below that, with the CTA above the fold at 390px.
+- "How it works" is a three-column ordered list from `sm` up and stacks with icons on the left on phones.
+- The sign-up dialog is 640px wide, max height `min(92dvh, 56rem)`. It has a fixed header, a scrolling body and a sticky footer holding "Not now" and "Sign me up".
+- Below 640px the dialog goes fullscreen, and the interests picker opens as a bottom sheet on touch screens.
+- Form fields pair into two columns on desktop and stack on phones.
+- Spacing follows the neutral theme's 4px-based scale. Sections are separated by 32px and fields by 24px.
 
 ## Elevation & Depth
 
-Mostly flat. Depth comes from two places: `shadow-xl` on the dialog over a 30% black, blurred backdrop, and `drop-shadow-xl` under the table illustration, which also floats 6px up and down on a 6s loop.
+The page is mostly flat. Depth comes from the cream-to-white step between page and surfaces and from the warm radial wash.
+
+### Shadow Vocabulary
+- **High** (`0 24px 48px -12px rgb(92 64 51 / 0.25), 0 2px 6px rgb(92 64 51 / 0.08)`): dialogs only. It uses warm brown, never grey.
+- **Glow**: a soft radial halo under the table illustration and at the top of the thank-you dialog. It is drawn, not a token.
 
 ## Shapes
 
-Soft rounded rectangles everywhere: 16px for cards and dialogs, 12px for buttons, 6px for inputs, full pills for chips. The illustration repeats the language: a circle table, round plates, rounded-rectangle chairs.
+- Corners use three radii: inner 8px, element 12px for buttons and inputs, and container 20px for dialogs.
+- Choice chips are full pills. Icon badges in "How it works" are circles.
+- The table illustration is built from circles and rounded rectangles, the same soft geometry as the controls.
 
 ## Components
 
 ### Buttons
-- **Shape:** gently rounded (12px).
-- **Primary:** rose fill, white semibold text, 10px by 20px. Hover deepens. Disabled at 60% opacity.
-- **Secondary:** transparent with a black 1px border (accidental, see above).
-- There is no button on the landing page; the table illustration is the only entry point.
+- **Primary:** rose fill, white label, 12px corners, 44px tall. The hero CTA uses the large size (52px tall, 28px inline padding).
+- **Ghost:** "Not now" in the dialog footer, with ink text and no fill.
+- **Focus:** Astryx focus ring in rose ink.
+- **Loading:** "Sign me up" shows a spinner (`isLoading`) while the request is in flight.
 
 ### Chips
-- **Style:** white with a hairline border, slate text, pill shape, 34px tall.
-- **State:** selected chips turn blush with a rose-line border and rose-ink text. Used for match preference, group size (rounded rather than pill) and music genres.
-
-### Cards / Containers
-- **Corner Style:** 16px.
-- **Background:** white.
-- **Border:** 1px black (accidental).
-- **Internal Padding:** 16px (step cards), 24px (dialogs).
+- **Style:** Astryx ToggleButton as a pill: white, 1px chip edge, 44px tall, wrapping with an 8px gap.
+- **Selected:** blush fill, rose-line edge, rose-ink semibold label, with `aria-pressed` set. Used for "I'd like to have dinner with" and "Music you like".
 
 ### Inputs / Fields
-- **Style:** white, 1px black border (accidental), 6px radius, 8px by 12px padding.
-- **Focus:** 2px rose-line ring, no outline.
-- **Error:** rose-400 border and a 12px rose message underneath.
+- **Style:** Astryx TextInput, Selector, TextArea and Tokenizer: white, 1px control edge, 12px corners, 44px tall.
+- **Focus:** a rose border with a soft ring.
+- **Error:** brick border and icon, with the message on brick mist below the field. An error summary banner at the top of the form lists every field that needs attention, and focus moves to the first one.
 
-### Signature: the round table
-A top-down SVG: a linen radial-gradient table with a wood rim, four white plates and four peach chairs at the compass points. Today it also carries the "Tap to start" label and acts as the button.
+### Dialog
+- A native `<dialog>` via Astryx Dialog (purpose "form") with a 20px radius and the high shadow. It traps focus, locks page scroll and returns focus to the CTA when closed.
+
+### Table Illustration (signature)
+- A top-down round table with four plates, four chairs and a lit candle, in linen, wood and cushion tones.
+- It floats gently (7s ease-in-out) only when `prefers-reduced-motion: no-preference`. It is `aria-hidden`.
+
+### Confetti (signature)
+- A handful of drawn pieces in rose, amber and blush rise once (1600ms, `cubic-bezier(0.16, 1, 0.3, 1)`) when the thank-you dialog opens. They are hidden under reduced motion.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep rose as the single action colour and amber as its warm partner.
-- **Do** keep the round-table illustration and the rounded shape language.
+- **Do** take colours, radii and type from the theme tokens (`var(--color-*)`, Astryx props). Change the look in `dinnerTheme.ts`, not in components.
+- **Do** keep every interactive target at least 44px tall on touch screens and narrow viewports.
+- **Do** keep a single rose primary action per screen.
+- **Do** gate any looping or decorative motion behind `prefers-reduced-motion: no-preference`.
 
 ### Don't:
-- **Don't** use bare `border` classes under Tailwind v4; they paint black.
-- **Don't** use the illustration as the only way into the form.
+- **Don't** use rose for errors or brick for anything except errors.
+- **Don't** fill text with a gradient. The emphasised word is italic rose-ink.
+- **Don't** use Fraunces for labels, inputs or buttons.
+- **Don't** add a dark mode without designing it. The theme declares light only.
