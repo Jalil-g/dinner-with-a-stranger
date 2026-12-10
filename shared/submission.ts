@@ -6,6 +6,17 @@ export const GENDERS = ["Woman", "Man", "Non-binary", "Prefer not to say"] as co
 // Genders someone wants to be matched with, or "Anyone"
 export const MATCH_PREFERENCES = ["Woman", "Man", "Non-binary", "Anyone"] as const;
 export const GROUP_SIZES = [2, 4] as const;
+export const MUSIC_GENRES = [
+  "Pop", "Hip-Hop", "R&B", "Rock", "Indie",
+  "Electronic", "House", "Techno",
+  "Jazz", "Blues",
+  "Classical",
+  "K-Pop", "J-Pop",
+  "Latin", "Reggaeton", "Afrobeats",
+  "Country", "Folk",
+  "Metal", "Punk",
+  "Lo-fi", "Ambient",
+] as const;
 
 // Graduation year: from last year (recent grads) to eight years out.
 // Evaluated when the module loads, so a long-running server picks up the new
@@ -24,14 +35,15 @@ export const LIMITS = {
   program: 100,
   diet: 100,
   bio: 1000,
-  tag: 50, // length of one interest or music genre
+  tag: 50, // length of one interest
   interests: 20,
-  musicGenres: 30,
+  musicGenres: MUSIC_GENRES.length,
 } as const;
 
 export type Gender = (typeof GENDERS)[number];
 export type MatchPreference = (typeof MATCH_PREFERENCES)[number];
 export type GroupSize = (typeof GROUP_SIZES)[number];
+export type MusicGenre = (typeof MUSIC_GENRES)[number];
 
 const requiredText = (max: number, emptyMessage: string) =>
   z
@@ -77,7 +89,11 @@ export const submissionSchema = z.object({
   interests: tagList(1, LIMITS.interests, "Add at least one interest"),
   diet: optionalText(LIMITS.diet),
   bio: requiredText(LIMITS.bio, "Write a short bio"),
-  musicGenres: tagList(0, LIMITS.musicGenres).default([]),
+  musicGenres: z
+    .array(z.enum(MUSIC_GENRES, { errorMap: () => ({ message: "Pick genres from the list" }) }))
+    .max(LIMITS.musicGenres)
+    .default([])
+    .transform((items) => [...new Set(items)]),
   gender: z.enum(GENDERS, { errorMap: () => ({ message: "Choose your gender" }) }),
   matchPreference: z
     .array(z.enum(MATCH_PREFERENCES), { required_error: "Pick at least one option" })

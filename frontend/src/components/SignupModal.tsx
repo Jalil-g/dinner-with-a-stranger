@@ -6,13 +6,15 @@ import {
   GROUP_SIZES,
   LIMITS,
   MATCH_PREFERENCES,
+  MUSIC_GENRES,
   submissionSchema,
   type Gender,
   type GroupSize,
   type MatchPreference,
+  type MusicGenre,
   type SubmissionFieldErrors,
 } from "@dws/shared";
-import { GENRES, MATCH_PREFERENCE_LABELS } from "../constants";
+import { MATCH_PREFERENCE_LABELS } from "../constants";
 import { ApiError, submitSignup } from "../lib/api";
 import { Field } from "./ui/Field";
 import { FieldError } from "./ui/FieldError";
@@ -25,7 +27,7 @@ const inputClass = "mt-1 w-full rounded-md border px-3 py-2 outline-none focus:r
 
 export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
+  const [selectedGenres, setSelectedGenres] = useState<MusicGenre[]>([]);
   const [gender, setGender] = useState<Gender | "">("");
   const [matchPref, setMatchPref] = useState<MatchPreference[]>(["Anyone"]);
   const [groupSize, setGroupSize] = useState<GroupSize>(2);
@@ -57,7 +59,7 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
     });
   }
 
-  function toggleGenre(genre: string) {
+  function toggleGenre(genre: MusicGenre) {
     clearFieldError("musicGenres");
     setSelectedGenres((prev) => (prev.includes(genre) ? prev.filter((g) => g !== genre) : [...prev, genre]));
   }
@@ -230,7 +232,7 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
         >
           <legend className="text-sm font-medium">Music genres you like (pick a few)</legend>
           <div className="flex flex-wrap gap-2">
-            {GENRES.map((g) => (
+            {MUSIC_GENRES.map((g) => (
               <ToggleChip key={g} selected={selectedGenres.includes(g)} onClick={() => toggleGenre(g)}>
                 {g}
               </ToggleChip>
