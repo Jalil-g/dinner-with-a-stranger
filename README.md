@@ -1,7 +1,7 @@
 # 🥂 Dinner With a Stranger
 
 A web app that helps students meet someone new over dinner!
-Built with **React + TypeScript + Tailwind CSS + Node.js + Express + Prisma + PostgreSQL**.
+Built with **React + TypeScript + Astryx (design system) + Tailwind CSS + Node.js + Express + Prisma + PostgreSQL**.
 
 ---
 
@@ -28,32 +28,31 @@ The form promises people that their preferences will be respected, so pair by th
 
 ## 🧠 Features
 
-- ✅ React + Tailwind CSS frontend with **Framer Motion** animations
+- ✅ React frontend on the **Astryx** design system, themed with the app's own rose-on-cream theme (`frontend/src/themes/dinner/`), plus Tailwind for layout
+- ✅ Accessible sign-up dialog: focus is trapped and restored, errors are summarised and announced, and every target is 44px on touch screens. Motion respects reduced-motion settings
+- ✅ The dialog code is lazy-loaded and preloaded when you hover or focus the button
 - ✅ One shared **Zod** schema validates the signup form in the browser (inline field errors) and again on the server
 - ✅ Node.js + Express API with Prisma ORM
 - ✅ PostgreSQL via Docker Compose
 - ✅ Spam protection: per-IP rate limiting and a honeypot field
-- ✅ Privacy note and required consent before signing up
+- ✅ Privacy note and required consent before signing up; a script handles removal requests
 - ✅ Matching preferences by gender (women / men / non-binary people / anyone)
 - ✅ CORS restricted to configured frontend origins
-- ✅ Fully typed end to end
+- ✅ Fully typed end to end, with Vitest tests and GitHub Actions CI
 
 ## 🖼️ Screenshots
 
 <h3>🏠 Landing Page</h3>
-<p align="center"><img src="./docs/screenshots/landing.png" width="800"></p>
+<p align="center"><img src="./docs/screenshots/landing.png" width="800" alt="Landing page: the headline 'Meet someone new over dinner', a Save me a seat button and a drawing of a table for four"></p>
 
 <h3>📝 Signup Form</h3>
-<p align="center"><img src="./docs/screenshots/form.png" width="800"></p>
-
-<h3>🎉 Thank You Screen</h3>
-<p align="center"><img src="./docs/screenshots/thankyou.png" width="800"></p>
+<p align="center"><img src="./docs/screenshots/form.png" width="800" alt="Sign-up dialog showing gender, who you'd like to have dinner with, table size and interests"></p>
 
 ---
 
 ## ⚙️ Local Setup
 
-**Requirements:** Node.js 20+, Docker
+**Requirements:** Node.js 20.19+ (22 recommended, see `.nvmrc`), Docker
 
 ### 1️⃣ Clone the repository
 
@@ -96,7 +95,9 @@ If you edit `shared/submission.ts`, also run `npm run dev:shared` so it rebuilds
 | --- | --- |
 | `npm run build` | Builds shared, backend and frontend |
 | `npm run typecheck` | Builds shared, then typechecks backend and frontend |
-| `npm run lint` | Lints the frontend |
+| `npm run lint` | Lints shared, backend and frontend |
+| `npm test` | Runs the Vitest suites (shared schema and API) |
+| `npm run theme:build -w frontend` | Rebuilds the Astryx theme after editing `dinnerTheme.ts` |
 | `npm run dev:backend` / `dev:frontend` / `dev:shared` | Dev servers / watch mode |
 
 ## 🌿 Environment Variables
@@ -108,7 +109,7 @@ If you edit `shared/submission.ts`, also run `npm run dev:shared` so it rebuilds
 | `backend/.env` | `CORS_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s), comma-separated |
 | `backend/.env` | `TRUST_PROXY` | `0` | Number of reverse proxies in front of the API (`1` on Render/Fly/Railway) so rate limiting sees real client IPs. The API logs a warning at startup if this is `0` while `NODE_ENV=production` |
 | `backend/.env` | `SUBMIT_RATE_LIMIT` | `20` | Max accepted signups per IP per 15 minutes (rejected, invalid requests don't count) |
-| `frontend/.env` | `VITE_API_BASE_URL` | `http://localhost:5174` | Backend base URL |
+| `frontend/.env` | `VITE_API_BASE_URL` | `http://localhost:5174` | Backend base URL. Required for production builds: `vite build` fails without it |
 
 `.env` files are git-ignored. Only the `.env.example` templates are committed.
 
@@ -207,7 +208,8 @@ TRUST_PROXY=1
 ```
 dinner-with-a-stranger/
 ├── shared/
-│   └── submission.ts               # Zod schema, options and limits used by both apps
+│   ├── submission.ts               # Zod schema, options, limits and the seating rule
+│   └── submission.test.ts
 │
 ├── backend/
 │   ├── prisma/
@@ -215,7 +217,9 @@ dinner-with-a-stranger/
 │   │   └── schema.prisma
 │   ├── src/
 │   │   ├── routes/submissions.ts   # POST /api/submit
+│   │   ├── scripts/delete-signup.ts # removal requests: npm run delete-signup -w backend -- <email>
 │   │   ├── app.ts                  # Express app setup
+│   │   ├── app.test.ts             # API tests (Vitest + supertest)
 │   │   ├── config.ts               # env config
 │   │   ├── db.ts                   # Prisma client
 │   │   └── index.ts                # server entry point
@@ -225,16 +229,23 @@ dinner-with-a-stranger/
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── components/             # Hero, SignupModal, ThankYouModal, ...
-│   │   │   └── ui/                 # Field, FieldError, Modal, ToggleChip
+│   │   ├── components/             # Hero, SignupDialog, ThankYouDialog, TableIllustration, Footer
+│   │   ├── themes/dinner/          # Astryx theme source (dinnerTheme.ts) and its built output
+│   │   ├── astryx-themes.ts        # generated by the Astryx CLI
 │   │   ├── lib/api.ts              # API client
-│   │   ├── constants.ts            # display-only data (genres, labels)
+│   │   ├── privacy.ts              # privacy note details (organizers, contact, retention)
+│   │   ├── signupForm.ts           # form draft state and conversion to the API payload
+│   │   ├── constants.ts            # display-only labels
 │   │   ├── App.tsx
 │   │   └── main.tsx
+│   ├── AGENTS.md                   # Astryx usage notes for coding agents
 │   ├── .env.example
 │   └── vite.config.ts
 │
 ├── docs/screenshots/
+├── .github/workflows/ci.yml        # install, build, typecheck, lint, test
+├── DESIGN.md                       # visual system (tokens, type, components)
+├── PRODUCT.md                      # product context
 ├── package.json                    # npm workspaces root
 ├── package-lock.json
 ├── LICENSE
