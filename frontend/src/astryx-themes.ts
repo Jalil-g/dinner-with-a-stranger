@@ -5,6 +5,7 @@
 
 import {dinnerTheme as _astryxTheme0} from "./themes/dinner/dinner.js";
 import "./themes/dinner/dinner.css";
+import "./themes/dinner/dinner.fonts.css";
 
 export const themes = {
   "dinner": _astryxTheme0,

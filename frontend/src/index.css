@@ -3,15 +3,10 @@
 @layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
 @import "tailwindcss";
-/* Figtree (body) ships self-hosted with the neutral theme; Fraunces (headings)
-   is self-hosted from @fontsource. No font requests leave the site. */
-@import "@astryxdesign/theme-neutral/fonts.css";
-@import "@fontsource-variable/fraunces/soft.css";
-@import "@fontsource-variable/fraunces/soft-italic.css";
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
-/* The theme itself (src/themes/dinner/dinner.css) is imported by the
-   generated src/astryx-themes.ts. */
+/* The theme (src/themes/dinner/dinner.css) and its fonts (dinner.fonts.css)
+   are imported by the generated src/astryx-themes.ts. */
 
 @layer base {
   html {
