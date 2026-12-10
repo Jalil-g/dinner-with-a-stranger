@@ -9,7 +9,6 @@
 import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 
-// The page is designed for one mode; see DESIGN.md.
 // Type tokens are repeated in the coarse-pointer adaptation below: neutral's
 // touch typography block (width < 1024px and pointer: coarse) re-declares the
 // heading family and display sizes, which would otherwise undo these on phones.
@@ -21,6 +20,7 @@ const typeTokens = {
   "--text-display-1-weight": "560",
 } as const;
 
+// The page is designed for one mode; see DESIGN.md.
 export const colorModes = ["light"];
 
 const same = (value: string): [string, string] => [value, value];
