@@ -7,14 +7,14 @@ Built with **React + TypeScript + Tailwind CSS + Node.js + Express + Prisma + Po
 
 ## 🌟 Overview
 
-**Dinner With a Stranger** is a sign-up site for students who want to meet someone new over dinner. Students fill in a short form (interests, diet, music, who they'd like to meet, group size), and the organisers use the answers to pair people up by hand and email each group.
+**Dinner With a Stranger** is a sign-up site for students who want to meet someone new over dinner. Students fill in a short form (interests, diet, music, who they'd like to meet, group size), and the organizers use the answers to pair people up by hand and email each group.
 
 The app is a React frontend and a small Express API that stores signups in PostgreSQL via Prisma.
 
 ## Status
 
 - **Works:** collecting signups. The form validates in the browser and again on the server, and each signup is stored once per email.
-- **Done by hand:** matching and the intro email. There is no matching code and the app sends no email. Organisers read the signups (for example with Prisma Studio), pair people following the seating rule below, and email each group themselves.
+- **Done by hand:** matching and the intro email. There is no matching code and the app sends no email. Organizers read the signups (for example with Prisma Studio), pair people following the seating rule below, and email each group themselves.
 - **Not built:** an admin view, editing a signup, email verification.
 - **Not deployed:** there is no live site yet.
 

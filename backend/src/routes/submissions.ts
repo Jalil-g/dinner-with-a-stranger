@@ -24,7 +24,7 @@ export function createSubmissionsRouter() {
   router.post("/submit", submitLimiter, async (req, res) => {
     // Honeypot: the field is hidden from people, but bots tend to fill in every
     // input. Pretend it worked so they don't learn to skip it, but leave a trace
-    // (without any personal data) so organisers can tell if real people are
+    // (without any personal data) so organizers can tell if real people are
     // being caught by it.
     const { [HONEYPOT_FIELD]: honeypot, ...body } = req.body ?? {};
     if (honeypot) {

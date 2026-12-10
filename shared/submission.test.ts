@@ -54,7 +54,7 @@ describe("submissionSchema", () => {
   );
 
   it("rejects blank required text after trimming", () => {
-    expect(fieldErrors({ name: "   " }).name).toEqual(["Enter your full name"]);
+    expect(fieldErrors({ name: "   " }).name).toEqual(["Enter your name"]);
   });
 
   it("trims and lower-cases the email", () => {
@@ -94,7 +94,7 @@ describe("submissionSchema", () => {
   });
 
   it("rejects an empty preference list and unknown options", () => {
-    expect(fieldErrors({ matchPreference: [] }).matchPreference).toEqual(["Pick at least one option"]);
+    expect(fieldErrors({ matchPreference: [] }).matchPreference).toEqual(["Pick at least one option, or Anyone"]);
     expect(fieldErrors({ matchPreference: ["Same sex"] }).matchPreference).toBeDefined();
   });
 
@@ -107,7 +107,7 @@ describe("submissionSchema", () => {
   });
 
   it("rejects consent: false", () => {
-    expect(fieldErrors({ consent: false }).consent).toEqual(["Please agree to continue"]);
+    expect(fieldErrors({ consent: false }).consent).toEqual(["Tick this box to agree before signing up"]);
   });
 
   it("only accepts genres from the list, de-duplicated", () => {

@@ -87,7 +87,7 @@ export const submissionSchema = z.object({
     .min(1, "Enter your email")
     .email("Enter a valid email address")
     .max(LIMITS.email, `Keep this under ${LIMITS.email} characters`),
-  name: requiredText(LIMITS.name, "Enter your full name"),
+  name: requiredText(LIMITS.name, "Enter your name"),
   program: requiredText(LIMITS.program, "Enter your program or major"),
   gradYear: z
     .number({ required_error: "Choose your graduation year", invalid_type_error: "Choose your graduation year" })
@@ -96,7 +96,7 @@ export const submissionSchema = z.object({
     .max(GRAD_YEAR_MAX, `Pick a year between ${GRAD_YEAR_MIN} and ${GRAD_YEAR_MAX}`),
   interests: tagList(1, LIMITS.interests, "Add at least one interest"),
   diet: optionalText(LIMITS.diet),
-  bio: requiredText(LIMITS.bio, "Write a short bio"),
+  bio: requiredText(LIMITS.bio, "Write a sentence or two about yourself"),
   musicGenres: z
     .array(z.enum(MUSIC_GENRES, { errorMap: () => ({ message: "Pick genres from the list" }) }))
     .max(LIMITS.musicGenres)
@@ -105,14 +105,14 @@ export const submissionSchema = z.object({
   gender: z.enum(GENDERS, { errorMap: () => ({ message: "Choose your gender" }) }),
   matchPreference: z
     .array(z.enum(MATCH_PREFERENCES), { required_error: "Pick at least one option" })
-    .min(1, "Pick at least one option")
+    .min(1, "Pick at least one option, or Anyone")
     // "Anyone" is exclusive
     .transform((prefs) => (prefs.includes("Anyone") ? ["Anyone" as const] : [...new Set(prefs)])),
   groupSize: z.union([z.literal(GROUP_SIZES[0]), z.literal(GROUP_SIZES[1])], {
     errorMap: () => ({ message: "Pick a group size" }),
   }),
   // Must tick the privacy note checkbox. The backend doesn't store it; createdAt records when.
-  consent: z.literal(true, { errorMap: () => ({ message: "Please agree to continue" }) }),
+  consent: z.literal(true, { errorMap: () => ({ message: "Tick this box to agree before signing up" }) }),
 });
 
 /** What the form sends (before trimming/normalizing). */
@@ -122,7 +122,7 @@ export type Submission = z.output<typeof submissionSchema>;
 export type SubmissionFieldErrors = z.inferFlattenedErrors<typeof submissionSchema>["fieldErrors"];
 
 /**
- * The seating rule organisers should follow when pairing people by hand
+ * The seating rule organizers should follow when pairing people by hand
  * (there is no matching code yet). Two people may share a table only if each
  * one's preferences include the other:
  *
