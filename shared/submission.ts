@@ -7,6 +7,17 @@ export const GENDERS = ["Woman", "Man", "Non-binary", "Prefer not to say"] as co
 export const MATCH_PREFERENCES = ["Woman", "Man", "Non-binary", "Anyone"] as const;
 export const GROUP_SIZES = [2, 4] as const;
 
+// Graduation year: from last year (recent grads) to eight years out.
+// Evaluated when the module loads, so a long-running server picks up the new
+// year on its next restart.
+const THIS_YEAR = new Date().getFullYear();
+export const GRAD_YEAR_MIN = THIS_YEAR - 1;
+export const GRAD_YEAR_MAX = THIS_YEAR + 8;
+export const GRAD_YEARS: readonly number[] = Array.from(
+  { length: GRAD_YEAR_MAX - GRAD_YEAR_MIN + 1 },
+  (_, i) => GRAD_YEAR_MIN + i,
+);
+
 export const LIMITS = {
   email: 254,
   name: 100,
@@ -16,8 +27,6 @@ export const LIMITS = {
   tag: 50, // length of one interest or music genre
   interests: 20,
   musicGenres: 30,
-  gradYearMin: 1900,
-  gradYearMax: 2100,
 } as const;
 
 export type Gender = (typeof GENDERS)[number];
@@ -61,10 +70,10 @@ export const submissionSchema = z.object({
   name: requiredText(LIMITS.name, "Enter your full name"),
   program: requiredText(LIMITS.program, "Enter your program or major"),
   gradYear: z
-    .number({ required_error: "Enter your graduation year", invalid_type_error: "Enter your graduation year" })
+    .number({ required_error: "Choose your graduation year", invalid_type_error: "Choose your graduation year" })
     .int("Enter a whole year")
-    .min(LIMITS.gradYearMin, "Enter a valid year")
-    .max(LIMITS.gradYearMax, "Enter a valid year"),
+    .min(GRAD_YEAR_MIN, `Pick a year between ${GRAD_YEAR_MIN} and ${GRAD_YEAR_MAX}`)
+    .max(GRAD_YEAR_MAX, `Pick a year between ${GRAD_YEAR_MIN} and ${GRAD_YEAR_MAX}`),
   interests: tagList(1, LIMITS.interests, "Add at least one interest"),
   diet: optionalText(LIMITS.diet),
   bio: requiredText(LIMITS.bio, "Write a short bio"),

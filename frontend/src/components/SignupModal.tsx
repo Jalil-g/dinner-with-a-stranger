@@ -1,6 +1,8 @@
 import { useRef, useState, type FormEvent } from "react";
 import {
   GENDERS,
+  GRAD_YEAR_MAX,
+  GRAD_YEAR_MIN,
   GROUP_SIZES,
   LIMITS,
   MATCH_PREFERENCES,
@@ -134,8 +136,8 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
           label="Graduation year*"
           name="gradYear"
           type="number"
-          min={LIMITS.gradYearMin}
-          max={LIMITS.gradYearMax}
+          min={GRAD_YEAR_MIN}
+          max={GRAD_YEAR_MAX}
           step={1}
           inputMode="numeric"
           required
