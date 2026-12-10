@@ -10,6 +10,17 @@ import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 
 // The page is designed for one mode; see DESIGN.md.
+// Type tokens are repeated in the coarse-pointer adaptation below: neutral's
+// touch typography block (width < 1024px and pointer: coarse) re-declares the
+// heading family and display sizes, which would otherwise undo these on phones.
+const typeTokens = {
+  "--font-family-heading": '"Fraunces Variable", Georgia, "Times New Roman", serif',
+  // One display size, used once: the landing headline. Fluid between phone and desktop.
+  "--text-display-1-size": "clamp(2.5rem, 1.55rem + 3.8vw, 4.25rem)",
+  "--text-display-1-leading": "1.04",
+  "--text-display-1-weight": "560",
+} as const;
+
 export const colorModes = ["light"];
 
 const same = (value: string): [string, string] => [value, value];
@@ -65,11 +76,7 @@ export const dinnerTheme = defineTheme({
     "--radius-element": "0.75rem",
     "--radius-container": "1.25rem",
 
-    "--font-family-heading": '"Fraunces Variable", Georgia, "Times New Roman", serif',
-    // One display size, used once: the landing headline. Fluid between phone and desktop.
-    "--text-display-1-size": "clamp(2.5rem, 1.55rem + 3.8vw, 4.25rem)",
-    "--text-display-1-leading": "1.04",
-    "--text-display-1-weight": "560",
+    ...typeTokens,
 
     "--shadow-high": "0 24px 48px -12px rgb(92 64 51 / 0.25), 0 2px 6px rgb(92 64 51 / 0.08)",
   },
@@ -78,7 +85,7 @@ export const dinnerTheme = defineTheme({
     rules: [
       {
         when: { pointer: "coarse" },
-        value: { tokens: { "--size-element-sm": "40px", "--size-element-md": "44px", "--size-element-lg": "52px" } },
+        value: { tokens: { ...typeTokens, "--size-element-sm": "40px", "--size-element-md": "44px", "--size-element-lg": "52px" } },
       },
       {
         when: { width: { below: "sm" } },

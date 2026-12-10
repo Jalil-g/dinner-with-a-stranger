@@ -565,6 +565,10 @@ export const dinnerTheme = {
         },
         "value": {
           "tokens": {
+            "--font-family-heading": "\"Fraunces Variable\", Georgia, \"Times New Roman\", serif",
+            "--text-display-1-size": "clamp(2.5rem, 1.55rem + 3.8vw, 4.25rem)",
+            "--text-display-1-leading": "1.04",
+            "--text-display-1-weight": "560",
             "--size-element-sm": "40px",
             "--size-element-md": "44px",
             "--size-element-lg": "52px"
