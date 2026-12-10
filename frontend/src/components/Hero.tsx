@@ -21,13 +21,13 @@ export function Hero({ onStart }: { onStart: () => void }) {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="text-lg text-neutral-600 max-w-2xl mx-auto"
       >
-        A simple way for students to connect. Tell us a bit about yourself, and we’ll match you with a dinner buddy.
+        A simple way for students to connect. Tell us a bit about yourself, and the organisers will pair you with a dinner buddy.
       </motion.p>
 
       <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-10">
         <Step icon={<User className="h-4 w-4" />} title="Fill the form" text="Share interests, preferences, and dietary needs." />
-        <Step icon={<Clock className="h-4 w-4" />} title="We match you" text="Smart pairing based on what you share." />
-        <Step icon={<Mail className="h-4 w-4" />} title="Say hello" text="You'll both get an intro email to coordinate dinner." />
+        <Step icon={<Clock className="h-4 w-4" />} title="We pair you up" text="The organisers read every signup and pair people by hand." />
+        <Step icon={<Mail className="h-4 w-4" />} title="Say hello" text="We email your group so you can pick a time and place." />
       </div>
 
       <TableIllustration onStart={onStart} />

@@ -197,8 +197,8 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
           <FieldError id="matchPreference-error" message={errorFor("matchPreference")} />
           <p className="text-xs text-neutral-500">
             {gender === "Prefer not to say"
-              ? "Since you’d rather not share your gender, you’ll be matched with people who picked Anyone."
-              : "You’ll only be matched with people whose preferences include you too."}
+              ? "We’ll respect who you’d like to meet. Because you’d rather not share your gender, you can only be seated with people who picked Anyone."
+              : "You’ll only be seated with people whose preferences include you too."}
           </p>
         </fieldset>
 
@@ -240,7 +240,7 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
             ))}
           </div>
           <FieldError id="musicGenres-error" message={errorFor("musicGenres")} />
-          <p className="text-xs text-neutral-500">Tip: pick 2–6 so we can match better.</p>
+          <p className="text-xs text-neutral-500">Optional. Picking a few gives the organisers more to go on.</p>
         </fieldset>
 
         <div className="md:col-span-2 space-y-1">

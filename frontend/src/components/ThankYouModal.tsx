@@ -19,9 +19,9 @@ export function ThankYouModal({ onClose }: { onClose: () => void }) {
       />
 
       <div className="relative z-10">
-        <h3 id="thanks-title" className="text-2xl font-bold">Thanks for signing up! 🎉</h3>
+        <h3 id="thanks-title" className="text-2xl font-bold">You’re on the list! 🎉</h3>
         <p className="mt-2 text-sm text-neutral-600">
-          We’ll match you soon and send an intro email so you can coordinate dinner.
+          The organisers pair people by hand and will email you and your dinner group. If you had already signed up, we kept your original answers.
         </p>
         <button
           onClick={onClose}

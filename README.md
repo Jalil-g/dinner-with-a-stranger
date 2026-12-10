@@ -7,9 +7,24 @@ Built with **React + TypeScript + Tailwind CSS + Node.js + Express + Prisma + Po
 
 ## 🌟 Overview
 
-**Dinner With a Stranger** connects students by pairing them up for dinner based on shared interests, music tastes, and preferences.
-The app has an animated React frontend and a small Express API that stores signups in PostgreSQL via Prisma.
-Perfect for bringing students together — one dinner at a time 🍽️
+**Dinner With a Stranger** is a sign-up site for students who want to meet someone new over dinner. Students fill in a short form (interests, diet, music, who they'd like to meet, group size), and the organisers use the answers to pair people up by hand and email each group.
+
+The app is a React frontend and a small Express API that stores signups in PostgreSQL via Prisma.
+
+## Status
+
+- **Works:** collecting signups. The form validates in the browser and again on the server, and each signup is stored once per email.
+- **Done by hand:** matching and the intro email. There is no matching code and the app sends no email. Organisers read the signups (for example with Prisma Studio), pair people following the seating rule below, and email each group themselves.
+- **Not built:** an admin view, editing a signup, email verification.
+- **Not deployed:** there is no live site yet.
+
+### The seating rule
+
+The form promises people that their preferences will be respected, so pair by this rule (it is written down as `canShareTable` in `shared/submission.ts`, with tests):
+
+- Two people can share a table only if each one's "I'd like to have dinner with" answer includes the other. "Anyone" includes everybody.
+- Someone who chose "Prefer not to say" for gender is included only by "Anyone". Their own preferences still count.
+- In a group of 4, every pair at the table must pass.
 
 ## 🧠 Features
 
@@ -228,8 +243,8 @@ dinner-with-a-stranger/
 
 ## 🌱 Future Roadmap
 
-- 🤝 Smart pairing algorithm for dinner matches
-- 📧 Email notifications when matched
+- 🤝 A matching script that proposes tables using the seating rule
+- 📧 Email verification and intro emails when matched
 - 🧑‍💻 Admin dashboard for managing signups
 - 🌍 Cloud deployment (Render + Vercel)
 - 🪩 Improved matching preferences and filters
