@@ -125,8 +125,6 @@ model Submission {
   gender          String   // "Woman" | "Man" | "Non-binary" | "Prefer not to say"
   matchPreference String[] // genders they want to be matched with, e.g. ["Woman", "Non-binary"], or ["Anyone"]
   groupSize       Int      // 2 or 4
-
-  bioEmbedding Float[] // reserved for future vector search
 }
 ```
 
