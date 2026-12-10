@@ -127,6 +127,8 @@ model Submission {
   gender          String   // "Woman" | "Man" | "Non-binary" | "Prefer not to say"
   matchPreference String[] // genders they want to be matched with, e.g. ["Woman", "Non-binary"], or ["Anyone"]
   groupSize       Int      // 2 or 4
+
+  privacyVersion Int?     // version of the privacy note agreed to (null before versioning)
 }
 ```
 

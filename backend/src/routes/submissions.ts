@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { Prisma } from "@prisma/client";
-import { HONEYPOT_FIELD, submissionSchema } from "@dws/shared";
+import { HONEYPOT_FIELD, PRIVACY_NOTE_VERSION, submissionSchema } from "@dws/shared";
 import { SUBMIT_RATE_LIMIT } from "../config.js";
 import { prisma } from "../db.js";
 
@@ -35,8 +35,10 @@ submissionsRouter.post("/submit", submitLimiter, async (req, res) => {
     return res.status(400).json({ error: "Invalid submission", details: parsed.error.flatten() });
   }
 
-  // consent is required to get this far but isn't stored (createdAt records when)
-  const { consent: _consent, ...data } = parsed.data;
+  // consent is required to get this far. Rather than a boolean, store which
+  // version of the privacy note was agreed to (createdAt records when).
+  const { consent: _consent, ...fields } = parsed.data;
+  const data = { ...fields, privacyVersion: PRIVACY_NOTE_VERSION };
 
   try {
     // create (not upsert): without email verification, upserting by email would

@@ -40,6 +40,10 @@ export const LIMITS = {
   musicGenres: MUSIC_GENRES.length,
 } as const;
 
+// Bump this whenever the "How we use your info" note in the signup form
+// changes. Each signup stores the version that was shown when it was made.
+export const PRIVACY_NOTE_VERSION = 1;
+
 // Name of the hidden bot-trap field. Deliberately not something an autofill
 // profile or password manager would recognise (unlike "website" or "url").
 export const HONEYPOT_FIELD = "dws_hp_field";
