@@ -147,6 +147,16 @@ The signup form shows a short "How we use your info" note and requires a consent
 
 Keep these promises true as features are added (e.g. the intro email and the matching algorithm).
 
+### Handling a removal request
+
+Anyone can ask for their signup to be deleted. With `DATABASE_URL` pointing at the right database (in `backend/.env` or the environment), run:
+
+```bash
+npm run delete-signup -w backend -- someone@example.com
+```
+
+It deletes the row for that email (case and surrounding spaces don't matter) and prints whether one was found. Reply to the person once it's done.
+
 ## 🚀 Deployment
 
 Both apps depend on the `shared` workspace, so install and build from the **repo root**, not from inside `backend/` or `frontend/`.
