@@ -1,6 +1,8 @@
 {
   "name": "dinner-with-a-stranger",
   "private": true,
+  "description": "Sign-up site for pairing students with a stranger over dinner.",
+  "license": "MIT",
   "workspaces": [
     "shared",
     "backend",
