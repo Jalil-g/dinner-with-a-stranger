@@ -293,7 +293,7 @@ export default function SignupDialog({ isOpen, draft, onDraftChange, onClose, on
           <FormSection title="Conversation starters">
             <Tokenizer
               label="Interests"
-              description="Pick from the list or type your own and press Enter."
+              description="Pick from the list, or type your own and add it."
               searchSource={interestSource}
               value={tokens}
               onChange={(items) => set("interests", items.map((item) => item.label))}
