@@ -40,6 +40,10 @@ export const LIMITS = {
   musicGenres: MUSIC_GENRES.length,
 } as const;
 
+// Name of the hidden bot-trap field. Deliberately not something an autofill
+// profile or password manager would recognise (unlike "website" or "url").
+export const HONEYPOT_FIELD = "dws_hp_field";
+
 export type Gender = (typeof GENDERS)[number];
 export type MatchPreference = (typeof MATCH_PREFERENCES)[number];
 export type GroupSize = (typeof GROUP_SIZES)[number];

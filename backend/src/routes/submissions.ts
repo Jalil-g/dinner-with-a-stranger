@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { Prisma } from "@prisma/client";
-import { submissionSchema } from "@dws/shared";
+import { HONEYPOT_FIELD, submissionSchema } from "@dws/shared";
 import { SUBMIT_RATE_LIMIT } from "../config.js";
 import { prisma } from "../db.js";
 
@@ -12,14 +12,23 @@ const submitLimiter = rateLimit({
   limit: SUBMIT_RATE_LIMIT,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  // Only count requests that were accepted. Typos (400s) must not use up the
+  // budget, otherwise one confused student, or a whole campus behind one
+  // proxy IP, could lock everyone out during a sign-up rush.
+  skipFailedRequests: true,
   message: { error: "Too many signups from this network. Please try again in a few minutes." },
 });
 
 submissionsRouter.post("/submit", submitLimiter, async (req, res) => {
-  // Honeypot: the "website" field is hidden from people, but bots tend to fill
-  // in every input. Pretend it worked so they don't learn to skip it.
-  const { website, ...body } = req.body ?? {};
-  if (website) return res.status(201).json({ ok: true });
+  // Honeypot: the field is hidden from people, but bots tend to fill in every
+  // input. Pretend it worked so they don't learn to skip it, but leave a trace
+  // (without any personal data) so organisers can tell if real people are
+  // being caught by it.
+  const { [HONEYPOT_FIELD]: honeypot, ...body } = req.body ?? {};
+  if (honeypot) {
+    console.warn("honeypot hit: signup discarded");
+    return res.status(201).json({ ok: true });
+  }
 
   const parsed = submissionSchema.safeParse(body);
   if (!parsed.success) {

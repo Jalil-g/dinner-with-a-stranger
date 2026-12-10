@@ -3,6 +3,7 @@ import {
   GENDERS,
   GRAD_YEAR_MAX,
   GRAD_YEAR_MIN,
+  HONEYPOT_FIELD,
   GROUP_SIZES,
   LIMITS,
   MATCH_PREFERENCES,
@@ -104,7 +105,7 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
     setFieldErrors({});
     setSubmitting(true);
     try {
-      await submitSignup(result.data, text("website"));
+      await submitSignup(result.data, text(HONEYPOT_FIELD));
       onSuccess();
     } catch (err) {
       if (err instanceof ApiError && Object.keys(err.fieldErrors).length > 0) {
@@ -282,8 +283,8 @@ export function SignupModal({ onClose, onSuccess }: { onClose: () => void; onSuc
 
         {/* Honeypot: hidden from people, but bots tend to fill in every field */}
         <div aria-hidden="true" className="sr-only">
-          <label htmlFor="website">Website</label>
-          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor={HONEYPOT_FIELD}>Leave this empty</label>
+          <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         {(error || hasFieldErrors) && (

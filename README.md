@@ -91,8 +91,8 @@ If you edit `shared/submission.ts`, also run `npm run dev:shared` so it rebuilds
 | `backend/.env` | `DATABASE_URL` | `postgresql://dws:dws@localhost:5433/dws?schema=public` | Postgres connection string |
 | `backend/.env` | `PORT` | `5174` | API port |
 | `backend/.env` | `CORS_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s), comma-separated |
-| `backend/.env` | `TRUST_PROXY` | `0` | Number of reverse proxies in front of the API (`1` on Render/Fly/Railway) so rate limiting sees real client IPs |
-| `backend/.env` | `SUBMIT_RATE_LIMIT` | `20` | Max signup requests per IP per 15 minutes |
+| `backend/.env` | `TRUST_PROXY` | `0` | Number of reverse proxies in front of the API (`1` on Render/Fly/Railway) so rate limiting sees real client IPs. The API logs a warning at startup if this is `0` while `NODE_ENV=production` |
+| `backend/.env` | `SUBMIT_RATE_LIMIT` | `20` | Max accepted signups per IP per 15 minutes (rejected, invalid requests don't count) |
 | `frontend/.env` | `VITE_API_BASE_URL` | `http://localhost:5174` | Backend base URL |
 
 `.env` files are git-ignored. Only the `.env.example` templates are committed.

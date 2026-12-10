@@ -6,6 +6,7 @@ function intEnv(name: string, fallback: number) {
 }
 
 export const PORT = intEnv("PORT", 5174);
+export const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
 // Comma-separated list of allowed origins. Falls back to the Vite dev server
 // rather than "*" so a missing env var in production fails closed.
@@ -21,3 +22,14 @@ export const TRUST_PROXY = intEnv("TRUST_PROXY", 0);
 // Max signup requests per IP per 15 minutes. Campus Wi-Fi often puts many
 // students behind one public IP, so keep this generous for sign-up rushes.
 export const SUBMIT_RATE_LIMIT = intEnv("SUBMIT_RATE_LIMIT", 20);
+
+/** Misconfigurations worth shouting about at startup. */
+export function configWarnings({ production = IS_PRODUCTION, trustProxy = TRUST_PROXY } = {}): string[] {
+  const warnings: string[] = [];
+  if (production && trustProxy === 0) {
+    warnings.push(
+      "TRUST_PROXY is 0 in production. Behind a hosting proxy every visitor then shares one rate-limit bucket; set TRUST_PROXY=1 on Render/Fly/Railway.",
+    );
+  }
+  return warnings;
+}

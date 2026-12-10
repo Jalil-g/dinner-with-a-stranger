@@ -1,4 +1,4 @@
-import type { Submission, SubmissionFieldErrors } from "@dws/shared";
+import { HONEYPOT_FIELD, type Submission, type SubmissionFieldErrors } from "@dws/shared";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5174";
 
@@ -16,7 +16,7 @@ export async function submitSignup(submission: Submission, honeypot: string): Pr
   const res = await fetch(`${API_BASE}/api/submit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...submission, website: honeypot }),
+    body: JSON.stringify({ ...submission, [HONEYPOT_FIELD]: honeypot }),
   });
 
   if (!res.ok) {
