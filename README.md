@@ -161,13 +161,21 @@ It deletes the row for that email (case and surrounding spaces don't matter) and
 
 ## 🚀 Deployment
 
+The app is not deployed anywhere yet. These are the commands to use when it is.
+
 Both apps depend on the `shared` workspace, so install and build from the **repo root**, not from inside `backend/` or `frontend/`.
 
-**Frontend:** deploy on Vercel, Netlify, or Render with build command `npm ci && npm run build -w shared && npm run build -w frontend` and output directory `frontend/dist`. Set `VITE_API_BASE_URL` to your backend URL.
+**Install with `npm ci --include=dev`.** The build needs devDependencies (TypeScript compiles `shared`, `backend` and `frontend`; the Prisma CLI generates the client and applies migrations). Many hosts, Render among them, set `NODE_ENV=production`, which makes a plain `npm ci` skip devDependencies; the install then fails with `tsc: command not found`. `--include=dev` installs them regardless.
+
+**Frontend:** deploy on Vercel, Netlify, or Render as a static site.
+
+- Build command: `npm ci --include=dev && npm run build -w shared && npm run build -w frontend`
+- Output directory: `frontend/dist`
+- Set `VITE_API_BASE_URL` to your backend URL. It is required: a production build without it stops with an error rather than shipping a site that calls `localhost`.
 
 **Backend:** host on Render, Fly.io, or Railway with a managed PostgreSQL instance.
 
-- Build: `npm ci && npm run build -w shared && npm run build -w backend && npm run prisma:deploy -w backend`
+- Build: `npm ci --include=dev && npm run build -w shared && npm run build -w backend && npm run prisma:deploy -w backend`
 - Start: `npm start -w backend`
 
 Environment:
