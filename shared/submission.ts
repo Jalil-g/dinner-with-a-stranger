@@ -120,3 +120,26 @@ export type SubmissionInput = z.input<typeof submissionSchema>;
 /** Validated, normalized submission. */
 export type Submission = z.output<typeof submissionSchema>;
 export type SubmissionFieldErrors = z.inferFlattenedErrors<typeof submissionSchema>["fieldErrors"];
+
+/**
+ * The seating rule organisers should follow when pairing people by hand
+ * (there is no matching code yet). Two people may share a table only if each
+ * one's preferences include the other:
+ *
+ * - "Anyone" includes everybody.
+ * - A specific preference (e.g. ["Woman", "Non-binary"]) includes people of
+ *   those genders.
+ * - Someone who chose "Prefer not to say" is only included by "Anyone". Their
+ *   own preferences still count, so they are seated only with people who
+ *   picked "Anyone" AND whose gender they asked for.
+ *
+ * In a group of 4, every pair at the table must pass.
+ */
+export function canShareTable(
+  a: Pick<Submission, "gender" | "matchPreference">,
+  b: Pick<Submission, "gender" | "matchPreference">,
+): boolean {
+  const accepts = (prefs: readonly MatchPreference[], gender: Gender) =>
+    prefs.includes("Anyone") || (gender !== "Prefer not to say" && prefs.includes(gender));
+  return accepts(a.matchPreference, b.gender) && accepts(b.matchPreference, a.gender);
+}

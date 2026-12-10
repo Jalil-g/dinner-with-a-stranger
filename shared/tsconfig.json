@@ -9,5 +9,8 @@
     "outDir": "dist",
     "rootDir": "."
   },
-  "include": ["submission.ts"]
+  "include": [
+    "submission.ts",
+    "submission.test.ts"
+  ]
 }
